@@ -1,0 +1,90 @@
+/* Neon glow effects for inputs */
+.neon-glow-yellow {
+  box-shadow: 0 0 5px rgba(250, 204, 21, 0.6), 0 0 10px rgba(250, 204, 21, 0.4), 0 0 15px rgba(250, 204, 21, 0.3);
+  background: rgba(250, 204, 21, 0.05);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 5px rgba(96, 165, 250, 0.6), 0 0 10px rgba(96, 165, 250, 0.4), 0 0 15px rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.05);
+}
+
+.neon-glow-lime {
+  box-shadow: 0 0 5px rgba(163, 230, 53, 0.6), 0 0 10px rgba(163, 230, 53, 0.4), 0 0 15px rgba(163, 230, 53, 0.3);
+  background: rgba(163, 230, 53, 0.05);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 5px rgba(196, 181, 253, 0.6), 0 0 10px rgba(196, 181, 253, 0.4), 0 0 15px rgba(196, 181, 253, 0.3);
+  background: rgba(196, 181, 253, 0.05);
+}
+
+.neon-glow-orange {
+  box-shadow: 0 0 5px rgba(251, 146, 60, 0.6), 0 0 10px rgba(251, 146, 60, 0.4), 0 0 15px rgba(251, 146, 60, 0.3);
+  background: rgba(251, 146, 60, 0.05);
+}
+
+.neon-glow-white {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.4), 0 0 15px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.neon-glow-green {
+  box-shadow: 0 0 5px rgba(74, 222, 128, 0.6), 0 0 10px rgba(74, 222, 128, 0.4), 0 0 15px rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+/* Dark mode neon effects */
+.dark .neon-glow-yellow {
+  box-shadow: 0 0 5px rgba(253, 224, 71, 0.7), 0 0 10px rgba(253, 224, 71, 0.5), 0 0 15px rgba(253, 224, 71, 0.4);
+  background: rgba(253, 224, 71, 0.08);
+}
+
+.dark .neon-glow-blue {
+  box-shadow: 0 0 5px rgba(147, 197, 253, 0.7), 0 0 10px rgba(147, 197, 253, 0.5), 0 0 15px rgba(147, 197, 253, 0.4);
+  background: rgba(147, 197, 253, 0.08);
+}
+
+.dark .neon-glow-lime {
+  box-shadow: 0 0 5px rgba(190, 242, 100, 0.7), 0 0 10px rgba(190, 242, 100, 0.5), 0 0 15px rgba(190, 242, 100, 0.4);
+  background: rgba(190, 242, 100, 0.08);
+}
+
+.dark .neon-glow-purple {
+  box-shadow: 0 0 5px rgba(221, 214, 254, 0.7), 0 0 10px rgba(221, 214, 254, 0.5), 0 0 15px rgba(221, 214, 254, 0.4);
+  background: rgba(221, 214, 254, 0.08);
+}
+
+.dark .neon-glow-orange {
+  box-shadow: 0 0 5px rgba(253, 186, 116, 0.7), 0 0 10px rgba(253, 186, 116, 0.5), 0 0 15px rgba(253, 186, 116, 0.4);
+  background: rgba(253, 186, 116, 0.08);
+}
+
+.dark .neon-glow-green {
+  box-shadow: 0 0 5px rgba(134, 239, 172, 0.7), 0 0 10px rgba(134, 239, 172, 0.5), 0 0 15px rgba(134, 239, 172, 0.4);
+  background: rgba(134, 239, 172, 0.08);
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+  
+  input[data-variable], select[data-variable], textarea[data-variable] {
+    transition: none !important;
+  }
+  
+  input[data-variable]:hover, select[data-variable]:hover, textarea[data-variable]:hover {
+    transform: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .neon-glow-yellow, .neon-glow-blue, .neon-glow-lime, 
+  .neon-glow-purple, .neon-glow-orange, .neon-glow-white, .neon-glow-green {
+    box-shadow: 0 0 0 3px currentColor !important;
+    background: transparent !important;
+  }
+}

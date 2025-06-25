@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+body {
+  margin: 0;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;
+  transition: background-color 0.3s ease;
+}
+
+.dark body {
+  background-color: #0f172a;
+}
+
+/* Tour Guide Styles */
+.tour-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.tour-highlight {
+  position: absolute;
+  background-color: transparent;
+  border: 3px solid #3b82f6;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.tour-tooltip {
+  position: fixed;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  z-index: 10000;
+  max-width: 320px;
+  border: 1px solid #e5e7eb;
+}
+
+.dark .tour-tooltip {
+  background: #1f2937;
+  border-color: #374151;
+  color: white;
+}
+
+.tour-tooltip h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.dark .tour-tooltip h3 {
+  color: #f9fafb;
+}
+
+.tour-tooltip p {
+  margin: 0 0 16px 0;
+  color: #6b7280;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.dark .tour-tooltip p {
+  color: #d1d5db;
+}
+
+.tour-tooltip-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tour-tooltip-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tour-tooltip button {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tour-tooltip .btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.tour-tooltip .btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.tour-tooltip .btn-secondary {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.tour-tooltip .btn-secondary:hover {
+  background-color: #e5e7eb;
+}
+
+.dark .tour-tooltip .btn-secondary {
+  background-color: #374151;
+  color: #d1d5db;
+}
+
+.dark .tour-tooltip .btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+.tour-tooltip .btn-danger {
+  background-color: #ef4444;
+  color: white;
+}
+
+.tour-tooltip .btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.tour-step-indicator {
+  font-size: 12px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.dark .tour-step-indicator {
+  color: #9ca3af;
+}
+
+/* Glowing input effect for variables */
+.variable-input-glow:focus {
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.3);
+  border-color: #fb923c;
+}
+
+.dark .variable-input-glow:focus {
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.2);
+  border-color: #fb923c;
+}
+
+/* Neon glow effects for inputs */
+.neon-glow-yellow {
+  box-shadow: 0 0 5px rgba(250, 204, 21, 0.6), 0 0 10px rgba(250, 204, 21, 0.4), 0 0 15px rgba(250, 204, 21, 0.3);
+  background: rgba(250, 204, 21, 0.05);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 5px rgba(96, 165, 250, 0.6), 0 0 10px rgba(96, 165, 250, 0.4), 0 0 15px rgba(96, 165, 250, 0.3);
+  background: rgba(96, 165, 250, 0.05);
+}
+
+.neon-glow-lime {
+  box-shadow: 0 0 5px rgba(163, 230, 53, 0.6), 0 0 10px rgba(163, 230, 53, 0.4), 0 0 15px rgba(163, 230, 53, 0.3);
+  background: rgba(163, 230, 53, 0.05);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 5px rgba(196, 181, 253, 0.6), 0 0 10px rgba(196, 181, 253, 0.4), 0 0 15px rgba(196, 181, 253, 0.3);
+  background: rgba(196, 181, 253, 0.05);
+}
+
+.neon-glow-orange {
+  box-shadow: 0 0 5px rgba(251, 146, 60, 0.6), 0 0 10px rgba(251, 146, 60, 0.4), 0 0 15px rgba(251, 146, 60, 0.3);
+  background: rgba(251, 146, 60, 0.05);
+}
+
+.neon-glow-white {
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.6), 0 0 10px rgba(255, 255, 255, 0.4), 0 0 15px rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.neon-glow-green {
+  box-shadow: 0 0 5px rgba(74, 222, 128, 0.6), 0 0 10px rgba(74, 222, 128, 0.4), 0 0 15px rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+/* Dark mode neon effects */
+.dark .neon-glow-yellow {
+  box-shadow: 0 0 5px rgba(253, 224, 71, 0.7), 0 0 10px rgba(253, 224, 71, 0.5), 0 0 15px rgba(253, 224, 71, 0.4);
+  background: rgba(253, 224, 71, 0.08);
+}
+
+.dark .neon-glow-blue {
+  box-shadow: 0 0 5px rgba(147, 197, 253, 0.7), 0 0 10px rgba(147, 197, 253, 0.5), 0 0 15px rgba(147, 197, 253, 0.4);
+  background: rgba(147, 197, 253, 0.08);
+}
+
+.dark .neon-glow-lime {
+  box-shadow: 0 0 5px rgba(190, 242, 100, 0.7), 0 0 10px rgba(190, 242, 100, 0.5), 0 0 15px rgba(190, 242, 100, 0.4);
+  background: rgba(190, 242, 100, 0.08);
+}
+
+.dark .neon-glow-purple {
+  box-shadow: 0 0 5px rgba(221, 214, 254, 0.7), 0 0 10px rgba(221, 214, 254, 0.5), 0 0 15px rgba(221, 214, 254, 0.4);
+  background: rgba(221, 214, 254, 0.08);
+}
+
+.dark .neon-glow-orange {
+  box-shadow: 0 0 5px rgba(253, 186, 116, 0.7), 0 0 10px rgba(253, 186, 116, 0.5), 0 0 15px rgba(253, 186, 116, 0.4);
+  background: rgba(253, 186, 116, 0.08);
+}
+
+.dark .neon-glow-green {
+  box-shadow: 0 0 5px rgba(134, 239, 172, 0.7), 0 0 10px rgba(134, 239, 172, 0.5), 0 0 15px rgba(134, 239, 172, 0.4);
+  background: rgba(134, 239, 172, 0.08);
+}
+
+/* Enhanced input styles with neon effects */
+input[data-variable], select[data-variable], textarea[data-variable] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-width: 2px;
+}
+
+/* Variable-specific focus states with neon glow */
+input[data-variable="template"]:focus, select[data-variable="template"]:focus {
+  @apply neon-glow-yellow border-yellow-400 dark:border-yellow-300;
+}
+
+input[data-variable="persona"]:focus, select[data-variable="persona"]:focus {
+  @apply neon-glow-blue border-blue-400 dark:border-blue-300;
+}
+
+input[data-variable="framework"]:focus, select[data-variable="framework"]:focus {
+  @apply neon-glow-lime border-lime-400 dark:border-lime-300;
+}
+
+input[data-variable="productName"]:focus {
+  @apply neon-glow-purple border-purple-400 dark:border-purple-300;
+}
+
+input[data-variable="briefDescription"]:focus, textarea[data-variable="briefDescription"]:focus {
+  @apply neon-glow-orange border-orange-400 dark:border-orange-300;
+}
+
+input[data-variable="keyBenefits"]:focus, textarea[data-variable="keyBenefits"]:focus {
+  @apply neon-glow-white border-white dark:border-gray-100;
+}
+
+input[data-variable="cta"]:focus {
+  @apply neon-glow-green border-green-400 dark:border-green-300;
+}
+
+/* Hover effects with neon brightening */
+input[data-variable="template"]:hover, select[data-variable="template"]:hover {
+  border-color: rgb(250, 204, 21);
+  box-shadow: 0 0 3px rgba(250, 204, 21, 0.4);
+}
+
+input[data-variable="persona"]:hover, select[data-variable="persona"]:hover {
+  border-color: rgb(96, 165, 250);
+  box-shadow: 0 0 3px rgba(96, 165, 250, 0.4);
+}
+
+input[data-variable="framework"]:hover, select[data-variable="framework"]:hover {
+  border-color: rgb(163, 230, 53);
+  box-shadow: 0 0 3px rgba(163, 230, 53, 0.4);
+}
+
+input[data-variable="productName"]:hover {
+  border-color: rgb(196, 181, 253);
+  box-shadow: 0 0 3px rgba(196, 181, 253, 0.4);
+}
+
+input[data-variable="briefDescription"]:hover, textarea[data-variable="briefDescription"]:hover {
+  border-color: rgb(251, 146, 60);
+  box-shadow: 0 0 3px rgba(251, 146, 60, 0.4);
+}
+
+input[data-variable="keyBenefits"]:hover, textarea[data-variable="keyBenefits"]:hover {
+  border-color: rgb(255, 255, 255);
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+input[data-variable="cta"]:hover {
+  border-color: rgb(74, 222, 128);
+  box-shadow: 0 0 3px rgba(74, 222, 128, 0.4);
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+  
+  input[data-variable], select[data-variable], textarea[data-variable] {
+    transition: none !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .neon-glow-yellow, .neon-glow-blue, .neon-glow-lime, 
+  .neon-glow-purple, .neon-glow-orange, .neon-glow-white, .neon-glow-green {
+    box-shadow: 0 0 0 3px currentColor !important;
+    background: transparent !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Focus styles for accessibility */
+.focus-visible:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

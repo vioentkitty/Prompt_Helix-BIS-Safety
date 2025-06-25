@@ -1,0 +1,36 @@
+{
+  "name": "prompt-helix",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Intuitive Editor for API-First AI Prompts",
+  "scripts": {
+    "start": "react-scripts start",
+    "start:prod": "node server.js",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "dev": "vite",
+    "build:vite": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build:vite && gh-pages -d dist"
+  },
+  "dependencies": {
+    "@google/genai": "^1.6.0",
+    "express": "^5.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "gh-pages": "^6.1.1",
+    "postcss": "^8.4.33",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5.3.3",
+    "vite": "^6.3.5"
+  }
+}

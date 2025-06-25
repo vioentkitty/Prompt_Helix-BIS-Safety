@@ -1,0 +1,6 @@
+{
+  "name": "Copy of Prompt Helix - Intuitive Prompt Editor",
+  "description": "An intuitive editor for creating and managing AI prompts, designed for an API-first approach. Users can select templates, specify personas, input variables, and assemble final prompts for AI interaction.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

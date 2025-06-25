@@ -1,0 +1,10 @@
+import React from 'react';
+
+const InfoIcon: React.FC = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="text-gray-400 dark:text-gray-500 group-hover:text-gray-500 dark:group-hover:text-gray-400 transition-colors" viewBox="0 0 16 16">
+    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+    <path d="M7.5 4.5a.5.5 0 0 1 .5-.5h.5a.5.5 0 0 1 .5.5v.5a.5.5 0 0 1-1 0v-.5zm.5 3.5a.5.5 0 0 1 1 0v3a.5.5 0 0 1-1 0v-3z"/>
+  </svg>
+);
+
+export default InfoIcon;
